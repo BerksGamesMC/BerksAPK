@@ -2,47 +2,135 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070914">
 <title>BERKS APK FREE</title>
 <style>
-:root{--bg:#0a1220;--card:#121c30;--txt:#e8f1ff;--mut:#8fa5c7;--ice:#7fd4ff;--gold:#ffc83d}
-*{box-sizing:border-box;margin:0}
-body{background:radial-gradient(circle at top,#14284a,var(--bg) 60%);color:var(--txt);font-family:system-ui,sans-serif;min-height:100vh}
-canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:16px}
-header{text-align:center;padding:28px 0 12px}
-h1{font-size:clamp(28px,7vw,48px);letter-spacing:2px;color:var(--ice);text-shadow:0 0 24px #7fd4ff88}
-header p{color:var(--mut);margin-top:6px}
-.camp{margin:16px 0;padding:14px;border-radius:14px;text-align:center;font-weight:600;background:linear-gradient(90deg,#ffc83d22,#7fd4ff22);border:1px solid var(--gold);display:none}
-input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #24375c;background:#0d1729;color:var(--txt);font-size:16px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid #1e3050;border-radius:16px;padding:14px;position:relative;display:flex;flex-direction:column;gap:8px}
-.card.vip{border-color:var(--gold);box-shadow:0 0 18px #ffc83d44}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#0d1729}
-.card h3{font-size:17px}
-.card p{color:var(--mut);font-size:13px;flex:1}
-.badge{position:absolute;top:22px;left:22px;background:var(--gold);color:#222;font-weight:800;font-size:12px;padding:3px 10px;border-radius:20px}
-.btn{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-weight:700;color:#06213a;background:linear-gradient(135deg,var(--ice),#b9ecff)}
-.vip .btn{background:linear-gradient(135deg,var(--gold),#ffe28a)}
-.empty{text-align:center;color:var(--mut);padding:40px}
-footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
+:root{--bg:#070914;--glass:#ffffff0d;--line:#ffffff1a;--txt:#f2f5ff;--mut:#98a2c3;--red:#ff3b6b;--green:#2dff9a;--gold:#ffc83d;--cyan:#4de3ff;--vio:#8b5cff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+radial-gradient(60% 40% at 10% 0%,#8b5cff40,transparent 70%),radial-gradient(50% 40% at 100% 10%,#ff3b6b30,transparent 70%),radial-gradient(60% 50% at 50% 100%,#2dff9a1f,transparent 70%)}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:980px;margin:auto;padding:0 16px 60px}
+/* üst bar */
+header{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#070914cc;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo b{background:linear-gradient(90deg,var(--red),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ff3b6b88)}
+.logo i{font-style:normal;font-size:22px}
+.pill{font-size:12px;font-weight:700;padding:6px 12px;border-radius:30px;border:1px solid var(--green);color:var(--green);box-shadow:0 0 12px #2dff9a55;background:#2dff9a14}
+.lights{display:flex;justify-content:space-between;height:10px;margin:0 -16px;overflow:hidden}
+.lights i{width:8px;height:8px;border-radius:50%;margin-top:2px;background:currentColor;box-shadow:0 0 10px 2px currentColor;animation:bl 1.8s ease-in-out infinite}
+@keyframes bl{50%{opacity:.3}}
+/* hero */
+.hero{margin-top:18px;border-radius:26px;padding:26px 22px;position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1240,#2a0f35 55%,#0f2a2a);border:1px solid #ffffff22;box-shadow:0 0 40px #8b5cff33}
+.hero::after{content:"🎄";position:absolute;right:-6px;bottom:-14px;font-size:120px;opacity:.18;transform:rotate(-8deg)}
+.hero small{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px;text-shadow:0 0 10px #ffc83d88}
+.hero h1{font-size:clamp(26px,6.5vw,40px);line-height:1.15;margin:8px 0 10px;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c9d0ea;font-size:14px;max-width:460px}
+.stats{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.stat{flex:1;padding:12px;border-radius:16px;background:#ffffff10;border:1px solid var(--line);text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--mut)}
+.camp{display:none;margin-top:14px;padding:13px 16px;border-radius:16px;font-weight:700;font-size:14px;color:#1c1300;background:linear-gradient(90deg,var(--gold),#ffe58a,var(--gold));background-size:200% 100%;animation:sh 4s linear infinite;box-shadow:0 0 24px #ffc83d77}
+@keyframes sh{to{background-position:-200% 0}}
+/* arama + filtre */
+.search{margin:20px 0 12px;display:flex;align-items:center;gap:10px;background:var(--glass);border:1px solid var(--line);padding:0 16px;border-radius:18px}
+.search:focus-within{border-color:var(--cyan);box-shadow:0 0 20px #4de3ff44}
+.search input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;padding:15px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:30px;border:1px solid var(--line);background:var(--glass);color:var(--mut);font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{color:#07130d;background:var(--green);border-color:var(--green);box-shadow:0 0 18px #2dff9a77}
+h2{font-size:18px;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+/* VIP yatay */
+.feat{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.feat::-webkit-scrollbar{display:none}
+.fcard{flex:none;width:250px;height:150px;border-radius:22px;position:relative;overflow:hidden;scroll-snap-align:start;cursor:pointer;border:1.5px solid var(--gold);box-shadow:0 0 22px #ffc83d66}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 20%,#050610ee)}
+.fcard div{position:absolute;left:14px;right:14px;bottom:12px;z-index:2}
+.fcard b{display:block;font-size:16px;text-shadow:0 2px 8px #000}
+.fcard span{font-size:12px;color:var(--gold);font-weight:800}
+/* liste */
+.list{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.list{grid-template-columns:1fr 1fr}}
+.app{display:flex;align-items:center;gap:14px;padding:12px;border-radius:22px;background:var(--glass);border:1px solid var(--line);cursor:pointer;transition:.2s;animation:up .4s both}
+.app:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 24px #4de3ff33}
+.app.vip{border-color:#ffc83d99;background:linear-gradient(135deg,#ffc83d14,var(--glass));box-shadow:0 0 18px #ffc83d33}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.app img{width:72px;height:72px;border-radius:18px;object-fit:cover;background:#151a35;flex:none}
+.meta{flex:1;min-width:0}
+.meta h3{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.meta p{color:var(--mut);font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{font-size:10px;font-weight:900;padding:2px 8px;border-radius:20px}
+.t-vip{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#2a1500;box-shadow:0 0 10px #ffc83d99}
+.t-new{background:var(--red);color:#fff;box-shadow:0 0 10px #ff3b6b99}
+.get{flex:none;text-decoration:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:30px;color:#06130c;background:linear-gradient(135deg,var(--green),#a8ffd2);box-shadow:0 0 16px #2dff9a66}
+.vip .get{background:linear-gradient(135deg,var(--gold),#fff0a8);box-shadow:0 0 16px #ffc83d88}
+.get:active{transform:scale(.94)}
+.skel{height:96px;border-radius:22px;background:linear-gradient(90deg,#ffffff08,#ffffff18,#ffffff08);background-size:200% 100%;animation:sh 1.4s linear infinite}
+.empty{text-align:center;color:var(--mut);padding:40px 0;grid-column:1/-1}
+/* detay */
+#sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#000a;backdrop-filter:blur(6px)}
+#sheet.on{display:flex}
+.box{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#0e1126;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px;animation:sl .3s}
+@keyframes sl{from{transform:translateY(60px);opacity:0}}
+@media(min-width:720px){#sheet{align-items:center}.box{border-radius:28px}}
+.box img{width:110px;height:110px;border-radius:26px;object-fit:cover;display:block;margin:0 auto 14px;box-shadow:0 0 30px #8b5cff66}
+.box h3{text-align:center;font-size:22px}
+.box .tags{text-align:center;margin:8px 0}
+.box p{color:#c4cbe6;font-size:14px;line-height:1.6;white-space:pre-wrap;margin:12px 0 18px}
+.big{display:block;text-align:center;text-decoration:none;font-weight:900;font-size:17px;padding:15px;border-radius:18px;color:#06130c;background:linear-gradient(135deg,var(--green),#a8ffd2);box-shadow:0 0 26px #2dff9a77}
+.box.vip .big{background:linear-gradient(135deg,var(--gold),#fff0a8);box-shadow:0 0 26px #ffc83d88}
+.close{display:block;width:100%;margin-top:10px;padding:12px;border:0;background:none;color:var(--mut);font-size:15px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:40px}
 </style>
 </head>
 <body>
+<div class="bg"></div>
 <canvas id="snow"></canvas>
+
 <div class="wrap">
-  <header><h1>❄ BERKS APK FREE ❄</h1><p>Ücretsiz APK indir, VIP uygulamaları keşfet</p></header>
+  <header>
+    <div class="logo"><i>🎅</i><span><b>BERKS</b> APK FREE</span></div>
+    <span class="pill">● ÜCRETSİZ</span>
+  </header>
+  <div class="lights" id="lights"></div>
+
+  <section class="hero">
+    <small>✨ NOEL ÖZEL</small>
+    <h1>Premium Uygulamalar <em>Ücretsiz</em> İndir</h1>
+    <p>Seçilmiş APK’lar, VIP uygulamalar ve her gün yeni eklemeler. Tek dokunuşla indir.</p>
+    <div class="stats">
+      <div class="stat"><b id="sA">0</b><span>Uygulama</span></div>
+      <div class="stat"><b id="sV">0</b><span>👑 VIP</span></div>
+      <div class="stat"><b>%100</b><span>Ücretsiz</span></div>
+    </div>
+  </section>
   <div class="camp" id="camp"></div>
-  <input id="q" placeholder="🔍 Uygulama ara...">
-  <div class="grid" id="grid"><div class="empty">Yükleniyor...</div></div>
-  <footer>© BERKS APK FREE</footer>
+
+  <label class="search"><span>🔍</span><input id="q" placeholder="Uygulama ara..." autocomplete="off"></label>
+  <div class="chips">
+    <button class="chip on" data-f="all">Tümü</button>
+    <button class="chip" data-f="vip">👑 VIP</button>
+    <button class="chip" data-f="new">🔥 Yeni</button>
+  </div>
+
+  <div id="featBox" style="display:none"><h2>👑 Öne Çıkan VIP</h2><div class="feat" id="feat"></div></div>
+  <h2 id="lt">🎁 Tüm Uygulamalar</h2>
+  <div class="list" id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <footer>© BERKS APK FREE · Mutlu Noeller 🎄</footer>
 </div>
+
+<div id="sheet"><div class="box" id="box"></div></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import {getFirestore,collection,query,orderBy,onSnapshot,doc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-// 🔧 Firebase ayarlarını buraya yapıştır
 const firebaseConfig = {
   apiKey: "AIzaSyBS6uxvW6OTIyA9OC_L3yKOIPY8uao3xgY",
   authDomain: "berksapk-a868c.firebaseapp.com",
@@ -52,52 +140,79 @@ const firebaseConfig = {
   appId: "1:206756702603:web:85ae1df9f67fb24841a78e"
 };
 const db = getFirestore(initializeApp(firebaseConfig));
-
+const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe = u => /^https?:\/\//i.test(u) ? esc(u) : "#";
-let apps = [];
-const grid = document.getElementById("grid");
+const img = u => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : safe(u);
+const isNew = a => a.t && Date.now() - a.t < 3*864e5;
+
+let apps = [], filter = "all";
+
+function row(a,i){
+  return `<article class="app ${a.vip?'vip':''}" data-id="${a.id}" style="animation-delay:${Math.min(i,10)*40}ms">
+    <img src="${img(a.photo)}" alt="" loading="lazy">
+    <div class="meta"><h3>${esc(a.name)} ${a.vip?'<span class="tag t-vip">👑 VIP</span>':''}${isNew(a)?'<span class="tag t-new">YENİ</span>':''}</h3><p>${esc(a.desc)}</p></div>
+    <a class="get" href="${safe(a.apk)}" target="_blank" rel="noopener">İndir</a>
+  </article>`;
+}
 
 function render(){
-  const t = document.getElementById("q").value.toLowerCase();
-  const list = apps.filter(a => (a.name||"").toLowerCase().includes(t));
-  grid.innerHTML = list.length ? list.map(a=>`
-    <div class="card ${a.vip?'vip':''}">
-      ${a.vip?'<span class="badge">👑 VIP</span>':''}
-      <img src="${safe(a.photo)}" alt="" loading="lazy">
-      <h3>${esc(a.name)}</h3>
-      <p>${esc(a.desc)}</p>
-      <a class="btn" href="${safe(a.apk)}" target="_blank" rel="noopener">⬇ İndir</a>
-    </div>`).join("") : '<div class="empty">Uygulama bulunamadı.</div>';
+  const t = $("q").value.toLowerCase().trim();
+  let l = apps.filter(a => (a.name||"").toLowerCase().includes(t));
+  if(filter==="vip") l = l.filter(a=>a.vip);
+  if(filter==="new") l = l.filter(isNew);
+  $("list").innerHTML = l.length ? l.map(row).join("") : '<div class="empty">😔 Uygulama bulunamadı</div>';
+  const v = apps.filter(a=>a.vip);
+  $("featBox").style.display = v.length && filter==="all" && !t ? "block" : "none";
+  $("feat").innerHTML = v.map(a=>`<div class="fcard" data-id="${a.id}"><img src="${img(a.photo)}" alt=""><div><span>👑 VIP</span><b>${esc(a.name)}</b></div></div>`).join("");
 }
-document.getElementById("q").oninput = render;
+
+function open_(id){
+  const a = apps.find(x=>x.id===id); if(!a) return;
+  $("box").className = "box " + (a.vip?"vip":"");
+  $("box").innerHTML = `<img src="${img(a.photo)}" alt=""><h3>${esc(a.name)}</h3>
+    <div class="tags">${a.vip?'<span class="tag t-vip">👑 VIP</span> ':''}${isNew(a)?'<span class="tag t-new">YENİ</span>':''}</div>
+    <p>${esc(a.desc)}</p><a class="big" href="${safe(a.apk)}" target="_blank" rel="noopener">⬇ APK İndir</a>
+    <button class="close" id="cl">Kapat</button>`;
+  $("sheet").classList.add("on");
+  $("cl").onclick = () => $("sheet").classList.remove("on");
+}
+$("sheet").onclick = e => { if(e.target.id==="sheet") $("sheet").classList.remove("on"); };
+document.addEventListener("click", e=>{
+  if(e.target.closest(".get")) return;
+  const c = e.target.closest("[data-id]"); if(c) open_(c.dataset.id);
+});
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  filter = b.dataset.f; render();
+});
+$("q").oninput = render;
 
 onSnapshot(query(collection(db,"apps"),orderBy("createdAt","desc")), s=>{
-  apps = s.docs.map(d=>d.data()); render();
-}, ()=>grid.innerHTML='<div class="empty">Veriler yüklenemedi.</div>');
+  apps = s.docs.map(d=>({id:d.id,...d.data(),t:d.data().createdAt?.toMillis?.()||0}));
+  $("sA").textContent = apps.length; $("sV").textContent = apps.filter(a=>a.vip).length;
+  render();
+}, ()=>$("list").innerHTML='<div class="empty">Veriler yüklenemedi.</div>');
 
 onSnapshot(doc(db,"settings","campaign"), d=>{
-  const el = document.getElementById("camp");
   const txt = d.exists() ? d.data().text : "";
-  el.textContent = "🎁 " + txt; el.style.display = txt ? "block" : "none";
+  $("camp").textContent = "🎁 " + txt; $("camp").style.display = txt ? "block" : "none";
 });
 
-// ❄ Kar efekti
-const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
-let flakes = [];
-function size(){cv.width=innerWidth;cv.height=innerHeight}
-size(); addEventListener("resize",size);
-for(let i=0;i<90;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,s:Math.random()+.4,d:Math.random()*6});
+// Noel ışıkları
+const cols = ["#ff3b6b","#2dff9a","#ffc83d","#4de3ff"];
+for(let i=0;i<Math.ceil(innerWidth/30);i++){const b=document.createElement("i");b.style.color=cols[i%4];b.style.animationDelay=(i%6)*.3+"s";$("lights").appendChild(b)}
+
+// Kar
+const cv = $("snow"), ctx = cv.getContext("2d"); let fl = [];
+const sz = () => {cv.width=innerWidth;cv.height=innerHeight}; sz(); addEventListener("resize",sz);
+for(let i=0;i<70;i++) fl.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.4+.8,s:Math.random()+.4,d:Math.random()*6});
 (function loop(){
-  ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.85)";
-  flakes.forEach(f=>{
-    f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.6;
-    if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}
-    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill();
-  });
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.8)";
+  fl.forEach(f=>{f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*.6;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()});
   requestAnimationFrame(loop);
 })();
 </script>
-<script>if(!/^https?:$/.test(location.protocol)){document.body.insertAdjacentHTML("afterbegin",'<div style="position:relative;z-index:9;background:#ff5b6e;color:#fff;padding:12px;text-align:center;font:14px sans-serif">⚠ Bu sayfa dosya olarak açıldı. Firebase çalışmaz. Siteyi https:// adresinden (Hosting, GitHub Pages vb.) aç.</div>')}</script>
+<script>if(!/^https?:$/.test(location.protocol)){document.body.insertAdjacentHTML("afterbegin",'<div style="position:relative;z-index:99;background:#ff5b6e;color:#fff;padding:12px;text-align:center;font:14px sans-serif">⚠ Bu sayfa dosya olarak açıldı. Firebase çalışmaz. Siteyi https:// adresinden (Hosting, GitHub Pages vb.) aç.</div>')}</script>
 </body>
 </html>
