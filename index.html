@@ -65,6 +65,7 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
 .meta{flex:1;min-width:0}
 .meta h3{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .meta p{color:var(--mut);font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sz{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:var(--cyan);background:#4de3ff14;border:1px solid #4de3ff44;padding:2px 9px;border-radius:20px}
 .tag{font-size:10px;font-weight:900;padding:2px 8px;border-radius:20px}
 .t-vip{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#2a1500;box-shadow:0 0 10px #ffc83d99}
 .t-new{background:var(--red);color:#fff;box-shadow:0 0 10px #ff3b6b99}
@@ -151,7 +152,7 @@ let apps = [], filter = "all";
 function row(a,i){
   return `<article class="app ${a.vip?'vip':''}" data-id="${a.id}" style="animation-delay:${Math.min(i,10)*40}ms">
     <img src="${img(a.photo)}" alt="" loading="lazy">
-    <div class="meta"><h3>${esc(a.name)} ${a.vip?'<span class="tag t-vip">👑 VIP</span>':''}${isNew(a)?'<span class="tag t-new">YENİ</span>':''}</h3><p>${esc(a.desc)}</p></div>
+    <div class="meta"><h3>${esc(a.name)} ${a.vip?'<span class="tag t-vip">👑 VIP</span>':''}${isNew(a)?'<span class="tag t-new">YENİ</span>':''}</h3><p>${esc(a.desc)}</p>${a.size?`<span class="sz">📦 ${esc(a.size)}</span>`:""}</div>
     <a class="get" href="${safe(a.apk)}" target="_blank" rel="noopener">İndir</a>
   </article>`;
 }
@@ -164,7 +165,7 @@ function render(){
   $("list").innerHTML = l.length ? l.map(row).join("") : '<div class="empty">😔 Uygulama bulunamadı</div>';
   const v = apps.filter(a=>a.vip);
   $("featBox").style.display = v.length && filter==="all" && !t ? "block" : "none";
-  $("feat").innerHTML = v.map(a=>`<div class="fcard" data-id="${a.id}"><img src="${img(a.photo)}" alt=""><div><span>👑 VIP</span><b>${esc(a.name)}</b></div></div>`).join("");
+  $("feat").innerHTML = v.map(a=>`<div class="fcard" data-id="${a.id}"><img src="${img(a.photo)}" alt=""><div><span>👑 VIP${a.size?" · "+esc(a.size):""}</span><b>${esc(a.name)}</b></div></div>`).join("");
 }
 
 function open_(id){
@@ -172,7 +173,7 @@ function open_(id){
   $("box").className = "box " + (a.vip?"vip":"");
   $("box").innerHTML = `<img src="${img(a.photo)}" alt=""><h3>${esc(a.name)}</h3>
     <div class="tags">${a.vip?'<span class="tag t-vip">👑 VIP</span> ':''}${isNew(a)?'<span class="tag t-new">YENİ</span>':''}</div>
-    <p>${esc(a.desc)}</p><a class="big" href="${safe(a.apk)}" target="_blank" rel="noopener">⬇ APK İndir</a>
+    ${a.size?`<div class="tags"><span class="sz">📦 Boyut: ${esc(a.size)}</span></div>`:""}<p>${esc(a.desc)}</p><a class="big" href="${safe(a.apk)}" target="_blank" rel="noopener">⬇ APK İndir</a>
     <button class="close" id="cl">Kapat</button>`;
   $("sheet").classList.add("on");
   $("cl").onclick = () => $("sheet").classList.remove("on");
