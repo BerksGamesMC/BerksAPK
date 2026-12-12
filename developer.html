@@ -44,6 +44,7 @@ button.del{background:#ff5b6e;color:#fff;padding:6px 12px;font-size:13px}
       <label>Uygulama Adı</label><input id="name">
       <label>Açıklama</label><textarea id="desc"></textarea>
       <label>APK İndirme Linki</label><input id="apk" placeholder="https://...">
+      <label>Uygulama Boyutu (MB / GB)</label><input id="size" placeholder="Örn: 85 MB veya 1.2 GB" maxlength="20">
       <label>VIP Kaplama Olsun mu?</label>
       <select id="vip"><option value="false">Hayır</option><option value="true">Evet</option></select>
       <button id="add">Uygulamayı Paylaş</button>
@@ -118,11 +119,11 @@ $("file").onchange = e => {
 };
 
 $("add").onclick = async () => {
-  const d = {photo:photoData || $("photo").value.trim(),name:$("name").value.trim(),desc:$("desc").value.trim(),apk:$("apk").value.trim(),vip:$("vip").value==="true",createdAt:serverTimestamp()};
+  const d = {photo:photoData || $("photo").value.trim(),name:$("name").value.trim(),desc:$("desc").value.trim(),apk:$("apk").value.trim(),size:$("size").value.trim(),vip:$("vip").value==="true",createdAt:serverTimestamp()};
   if(!d.name || !/^(https?:\/\/|data:image\/)/.test(d.photo) || !/^https?:\/\//.test(d.apk)) return say("⚠ Ad, foto linki ve APK linki gerekli (https://)");
   try {
     await addDoc(collection(db,"apps"),d);
-    ["photo","name","desc","apk"].forEach(i=>$(i).value=""); $("vip").value="false";
+    ["photo","name","desc","apk","size"].forEach(i=>$(i).value=""); $("vip").value="false";
     photoData=""; $("file").value=""; $("prev").style.display="none";
     say("✅ Paylaşıldı!");
   } catch { say("❌ Yetki hatası"); }
