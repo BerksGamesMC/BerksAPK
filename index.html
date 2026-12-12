@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERKS APK FREE</title>
+<style>
+:root{--bg:#0a1220;--card:#121c30;--txt:#e8f1ff;--mut:#8fa5c7;--ice:#7fd4ff;--gold:#ffc83d}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at top,#14284a,var(--bg) 60%);color:var(--txt);font-family:system-ui,sans-serif;min-height:100vh}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:auto;padding:16px}
+header{text-align:center;padding:28px 0 12px}
+h1{font-size:clamp(28px,7vw,48px);letter-spacing:2px;color:var(--ice);text-shadow:0 0 24px #7fd4ff88}
+header p{color:var(--mut);margin-top:6px}
+.camp{margin:16px 0;padding:14px;border-radius:14px;text-align:center;font-weight:600;background:linear-gradient(90deg,#ffc83d22,#7fd4ff22);border:1px solid var(--gold);display:none}
+input{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #24375c;background:#0d1729;color:var(--txt);font-size:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid #1e3050;border-radius:16px;padding:14px;position:relative;display:flex;flex-direction:column;gap:8px}
+.card.vip{border-color:var(--gold);box-shadow:0 0 18px #ffc83d44}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#0d1729}
+.card h3{font-size:17px}
+.card p{color:var(--mut);font-size:13px;flex:1}
+.badge{position:absolute;top:22px;left:22px;background:var(--gold);color:#222;font-weight:800;font-size:12px;padding:3px 10px;border-radius:20px}
+.btn{display:block;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-weight:700;color:#06213a;background:linear-gradient(135deg,var(--ice),#b9ecff)}
+.vip .btn{background:linear-gradient(135deg,var(--gold),#ffe28a)}
+.empty{text-align:center;color:var(--mut);padding:40px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header><h1>❄ BERKS APK FREE ❄</h1><p>Ücretsiz APK indir, VIP uygulamaları keşfet</p></header>
+  <div class="camp" id="camp"></div>
+  <input id="q" placeholder="🔍 Uygulama ara...">
+  <div class="grid" id="grid"><div class="empty">Yükleniyor...</div></div>
+  <footer>© BERKS APK FREE</footer>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getFirestore,collection,query,orderBy,onSnapshot,doc} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+// 🔧 Firebase ayarlarını buraya yapıştır
+const firebaseConfig = {
+  apiKey: "AIzaSyBS6uxvW6OTIyA9OC_L3yKOIPY8uao3xgY",
+  authDomain: "berksapk-a868c.firebaseapp.com",
+  projectId: "berksapk-a868c",
+  storageBucket: "berksapk-a868c.firebasestorage.app",
+  messagingSenderId: "206756702603",
+  appId: "1:206756702603:web:85ae1df9f67fb24841a78e"
+};
+const db = getFirestore(initializeApp(firebaseConfig));
+
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe = u => /^https?:\/\//i.test(u) ? esc(u) : "#";
+let apps = [];
+const grid = document.getElementById("grid");
+
+function render(){
+  const t = document.getElementById("q").value.toLowerCase();
+  const list = apps.filter(a => (a.name||"").toLowerCase().includes(t));
+  grid.innerHTML = list.length ? list.map(a=>`
+    <div class="card ${a.vip?'vip':''}">
+      ${a.vip?'<span class="badge">👑 VIP</span>':''}
+      <img src="${safe(a.photo)}" alt="" loading="lazy">
+      <h3>${esc(a.name)}</h3>
+      <p>${esc(a.desc)}</p>
+      <a class="btn" href="${safe(a.apk)}" target="_blank" rel="noopener">⬇ İndir</a>
+    </div>`).join("") : '<div class="empty">Uygulama bulunamadı.</div>';
+}
+document.getElementById("q").oninput = render;
+
+onSnapshot(query(collection(db,"apps"),orderBy("createdAt","desc")), s=>{
+  apps = s.docs.map(d=>d.data()); render();
+}, ()=>grid.innerHTML='<div class="empty">Veriler yüklenemedi.</div>');
+
+onSnapshot(doc(db,"settings","campaign"), d=>{
+  const el = document.getElementById("camp");
+  const txt = d.exists() ? d.data().text : "";
+  el.textContent = "🎁 " + txt; el.style.display = txt ? "block" : "none";
+});
+
+// ❄ Kar efekti
+const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
+let flakes = [];
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size(); addEventListener("resize",size);
+for(let i=0;i<90;i++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,s:Math.random()+.4,d:Math.random()*6});
+(function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height); ctx.fillStyle="rgba(255,255,255,.85)";
+  flakes.forEach(f=>{
+    f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.6;
+    if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,7); ctx.fill();
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>if(!/^https?:$/.test(location.protocol)){document.body.insertAdjacentHTML("afterbegin",'<div style="position:relative;z-index:9;background:#ff5b6e;color:#fff;padding:12px;text-align:center;font:14px sans-serif">⚠ Bu sayfa dosya olarak açıldı. Firebase çalışmaz. Siteyi https:// adresinden (Hosting, GitHub Pages vb.) aç.</div>')}</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERKS APK FREE - Geliştirici</title>
+<style>
+:root{--bg:#0a1220;--card:#121c30;--txt:#e8f1ff;--mut:#8fa5c7;--ice:#7fd4ff;--gold:#ffc83d}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at top,#14284a,var(--bg) 60%);color:var(--txt);font-family:system-ui,sans-serif;min-height:100vh}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:auto;padding:16px}
+h1{text-align:center;color:var(--ice);font-size:clamp(26px,7vw,40px);padding:24px 0 4px;text-shadow:0 0 24px #7fd4ff88}
+.sub{text-align:center;color:var(--mut);margin-bottom:16px}
+.box{background:var(--card);border:1px solid #1e3050;border-radius:16px;padding:18px;margin-bottom:16px;display:flex;flex-direction:column;gap:10px}
+label{font-size:13px;color:var(--mut)}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #24375c;background:#0d1729;color:var(--txt);font-size:16px;font-family:inherit}
+textarea{min-height:90px}
+button{padding:12px;border:0;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;color:#06213a;background:linear-gradient(135deg,var(--ice),#b9ecff)}
+button.del{background:#ff5b6e;color:#fff;padding:6px 12px;font-size:13px}
+.item{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid #1e3050;padding-top:8px}
+.msg{text-align:center;font-size:14px;min-height:18px;color:var(--gold)}
+#panel{display:none}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <h1>❄ BERKS APK FREE ❄</h1>
+  <p class="sub">Geliştirici Paneli</p>
+  <div class="msg" id="msg"></div>
+
+  <div class="box" id="login">
+    <label>Kullanıcı Adı</label><input id="em" type="text" autocapitalize="none" autocomplete="username">
+    <label>Şifre</label><input id="pw" type="password" autocomplete="current-password">
+    <button id="loginBtn">Giriş Yap</button>
+  </div>
+
+  <div id="panel">
+    <div class="box">
+      <label>Uygulama Foto Linki</label><input id="photo" placeholder="https://...">
+      <label>Uygulama Adı</label><input id="name">
+      <label>Açıklama</label><textarea id="desc"></textarea>
+      <label>APK İndirme Linki</label><input id="apk" placeholder="https://...">
+      <label>VIP Kaplama Olsun mu?</label>
+      <select id="vip"><option value="false">Hayır</option><option value="true">Evet</option></select>
+      <button id="add">Uygulamayı Paylaş</button>
+    </div>
+
+    <div class="box">
+      <label>🎁 Kampanya Yazısı (boş bırakırsan gizlenir)</label>
+      <input id="camp" placeholder="Örn: Bu hafta tüm VIP uygulamalar ücretsiz!">
+      <button id="saveCamp">Kampanyayı Kaydet</button>
+    </div>
+
+    <div class="box"><label>Paylaşılan uygulamalar</label><div id="list"></div></div>
+    <button id="out" style="width:100%">Çıkış</button>
+  </div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,deleteDoc,doc,setDoc,query,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+// 🔧 Firebase ayarlarını buraya yapıştır (index.html ile aynı)
+const firebaseConfig = {
+  apiKey: "AIzaSyBS6uxvW6OTIyA9OC_L3yKOIPY8uao3xgY",
+  authDomain: "berksapk-a868c.firebaseapp.com",
+  projectId: "berksapk-a868c",
+  storageBucket: "berksapk-a868c.firebasestorage.app",
+  messagingSenderId: "206756702603",
+  appId: "1:206756702603:web:85ae1df9f67fb24841a78e"
+};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const say = t => { $("msg").textContent = t; };
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let unsub;
+
+$("loginBtn").onclick = async () => {
+  // Kullanıcı adı -> e-posta, Firebase en az 6 karakter istediği için şifreye sabit ek eklenir
+  const mail = $("em").value.trim().toLowerCase() + "@berks.apk";
+  const pass = $("pw").value + "#berks";
+  try { await signInWithEmailAndPassword(auth,mail,pass); say(""); }
+  catch(e) { say("❌ Giriş başarısız: " + (e.code||e.message)); }
+};
+$("out").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, u => {
+  $("login").style.display = u ? "none" : "flex";
+  $("panel").style.display = u ? "block" : "none";
+  if(unsub) unsub();
+  if(u) unsub = onSnapshot(query(collection(db,"apps"),orderBy("createdAt","desc")), s=>{
+    $("list").innerHTML = s.docs.map(d=>`<div class="item"><span>${d.data().vip?"👑 ":""}${esc(d.data().name)}</span><button class="del" data-id="${d.id}">Sil</button></div>`).join("") || "Henüz yok";
+  });
+});
+
+$("list").onclick = async e => {
+  const id = e.target.dataset.id;
+  if(id && confirm("Silinsin mi?")) await deleteDoc(doc(db,"apps",id));
+};
+
+$("add").onclick = async () => {
+  const d = {photo:$("photo").value.trim(),name:$("name").value.trim(),desc:$("desc").value.trim(),apk:$("apk").value.trim(),vip:$("vip").value==="true",createdAt:serverTimestamp()};
+  if(!d.name || !/^https?:\/\//.test(d.photo) || !/^https?:\/\//.test(d.apk)) return say("⚠ Ad, foto linki ve APK linki gerekli (https://)");
+  try {
+    await addDoc(collection(db,"apps"),d);
+    ["photo","name","desc","apk"].forEach(i=>$(i).value=""); $("vip").value="false";
+    say("✅ Paylaşıldı!");
+  } catch { say("❌ Yetki hatası"); }
+};
+
+$("saveCamp").onclick = async () => {
+  try { await setDoc(doc(db,"settings","campaign"),{text:$("camp").value.trim()}); say("✅ Kampanya kaydedildi"); }
+  catch { say("❌ Yetki hatası"); }
+};
+
+// ❄ Kar
+const cv=$("snow"),ctx=cv.getContext("2d");let f=[];
+const sz=()=>{cv.width=innerWidth;cv.height=innerHeight};sz();addEventListener("resize",sz);
+for(let i=0;i<70;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,s:Math.random()+.4,d:Math.random()*6});
+(function l(){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle="rgba(255,255,255,.85)";
+f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.6;if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width}
+ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()});requestAnimationFrame(l)})();
+</script>
+<script>if(!/^https?:$/.test(location.protocol)){document.body.insertAdjacentHTML("afterbegin",'<div style="position:relative;z-index:9;background:#ff5b6e;color:#fff;padding:12px;text-align:center;font:14px sans-serif">⚠ Bu sayfa dosya olarak açıldı. Firebase çalışmaz. Siteyi https:// adresinden (Hosting, GitHub Pages vb.) aç.</div>')}</script>
+</body>
+</html>
